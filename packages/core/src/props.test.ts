@@ -585,6 +585,26 @@ describe("$computed expressions", () => {
       ),
     ).toBe(30);
   });
+
+  it("returns undefined when a computed function throws", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const ctx: PropResolutionContext = {
+      stateModel: {},
+      functions: {
+        explode: () => {
+          throw new Error("boom");
+        },
+      },
+    };
+
+    expect(resolvePropValue({ $computed: "explode" }, ctx)).toBeUndefined();
+    expect(errorSpy).toHaveBeenCalledWith(
+      '[json-render] Error in $computed function "explode":',
+      expect.any(Error),
+    );
+
+    errorSpy.mockRestore();
+  });
 });
 
 // =============================================================================

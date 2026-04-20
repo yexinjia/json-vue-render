@@ -259,7 +259,15 @@ export function resolvePropValue(
         resolvedArgs[key] = resolvePropValue(arg, ctx);
       }
     }
-    return fn(resolvedArgs);
+    try {
+      return fn(resolvedArgs);
+    } catch (error) {
+      console.error(
+        `[json-render] Error in $computed function "${value.$computed}":`,
+        error,
+      );
+      return undefined;
+    }
   }
 
   // $template: interpolate ${/path} and ${field} references.
