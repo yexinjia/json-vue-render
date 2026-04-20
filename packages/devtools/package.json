@@ -1,0 +1,53 @@
+{
+  "name": "@json-render/devtools",
+  "version": "0.18.0",
+  "license": "Apache-2.0",
+  "description": "Framework-agnostic devtools core for json-vue-render: event store, panel UI, picker, stream taps.",
+  "keywords": [
+    "json",
+    "ui",
+    "devtools",
+    "inspector",
+    "generative-ui",
+    "debug"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yexinjia/json-vue-render.git",
+    "directory": "packages/devtools"
+  },
+  "homepage": "https://github.com/yexinjia/json-vue-render#readme",
+  "bugs": {
+    "url": "https://github.com/yexinjia/json-vue-render/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm --dir ../.. exec vitest run --config vitest.config.mts packages/devtools/src"
+  },
+  "dependencies": {
+    "@json-render/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@internal/typescript-config": "workspace:*",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5"
+  }
+}
